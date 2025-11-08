@@ -237,6 +237,8 @@ Depois de iniciar o sistema, teste com estas descrições:
 | `check-system.ps1` | Verifica requisitos do sistema |
 | `start-backend.ps1` | Inicia o backend automaticamente |
 | `start-frontend.ps1` | Inicia o frontend automaticamente |
+| `git-setup.ps1` | Configura e envia para GitHub |
+| `git-commit.ps1` | Commit e push rápidos |
 | `backend/demo.py` | Demonstração com exemplos |
 | `backend/test_api.py` | Testa todos os endpoints da API |
 

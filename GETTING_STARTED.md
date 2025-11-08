@@ -304,6 +304,42 @@ start http://localhost:3000
 
 ---
 
+## 🔄 Versionamento com Git
+
+### Setup Inicial do GitHub
+```powershell
+# Configurar Git (primeira vez)
+git config --global user.name "Seu Nome"
+git config --global user.email "seu.email@exemplo.com"
+
+# Enviar para GitHub (script automatizado)
+.\git-setup.ps1
+```
+
+### Commits Rápidos
+```powershell
+# Fazer commit e push rapidamente
+.\git-commit.ps1 "feat: sua mensagem aqui"
+
+# Ou interativo
+.\git-commit.ps1
+```
+
+### Comandos Manuais
+```powershell
+# Ver status
+git status
+
+# Adicionar e commitar
+git add .
+git commit -m "sua mensagem"
+git push
+```
+
+**Consulte [GIT_GUIDE.md](GIT_GUIDE.md) para guia completo de Git**
+
+---
+
 ## 📞 Precisa de Ajuda?
 
 ### Documentação

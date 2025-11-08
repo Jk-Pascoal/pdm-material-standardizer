@@ -167,6 +167,8 @@ Aguarde abrir automaticamente no navegador
 - [x] Script de demonstração
 - [x] Script de teste da API
 - [x] Inicialização do banco de dados
+- [x] Scripts Git (setup e commit rápido)
+- [x] Ambiente virtual Python criado
 
 ---
 
