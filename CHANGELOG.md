@@ -130,7 +130,7 @@ Esta é a primeira versão estável do PDM Material Standardizer. O sistema est�
 
 **Exemplo:**
 - Entrada: `parafuso sextavado m10 x 50 aço inox`
-- Saída: `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO`
+- Saída: `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM`
 
 ### 🎯 Conformidade
 

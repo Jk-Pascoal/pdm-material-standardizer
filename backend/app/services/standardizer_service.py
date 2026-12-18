@@ -122,6 +122,9 @@ class StandardizerService:
         if not fields.get('dimensions'):
             suggestions.append("Dimensões não identificadas - inclua medidas (ex: M10 x 50mm)")
         
+        if not fields.get("finish"):
+            suggestions.append("Acabamento não informado; confirmar se aplicável")
+
         if confidence < 0.5:
             suggestions.append("Confiança baixa - revise a descrição original")
         

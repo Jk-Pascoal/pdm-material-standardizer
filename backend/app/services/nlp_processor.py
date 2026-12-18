@@ -106,7 +106,8 @@ class NLPProcessor:
             if match:
                 if 'x' in pattern.lower():
                     dim1, dim2 = match.groups()
-                    dimension = f"{dim1.upper()} X {dim2.upper()}MM"
+                    prefix = 'M' if match.group(0).lower().startswith('m') else ''
+                    dimension = f"{prefix}{dim1.upper()} X {dim2.upper()}MM"
                     cleaned_text = normalized.replace(match.group(0), '').strip()
                     return dimension, cleaned_text
                 else:
@@ -171,7 +172,7 @@ class NLPProcessor:
             if word in self.finishes:
                 return self.finishes[word]
         
-        return "NATURAL"
+        return ""
     
     def extract_specification(self, text: str, material_type: str) -> str:
         """Extrair especificação específica do tipo"""
@@ -213,7 +214,7 @@ class NLPProcessor:
         }
         
         for field, weight in weights.items():
-            if extracted_fields.get(field):
+            if extracted_fields.get(field) and not (field == 'category' and extracted_fields[field] == 'GERAL'):
                 score += weight
         
         return round(score, 2)

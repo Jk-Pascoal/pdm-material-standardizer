@@ -1,5 +1,7 @@
 # PDM Material Standardizer - Guia Completo
 
+> Nota: documento histórico do protótipo. Consulte o README para o escopo vigente. Exemplos são ilustrativos; scores e flags não atestam conformidade técnica.
+
 ## 📚 Índice de Documentação
 
 Este projeto contém documentação completa em vários arquivos. Use este índice para navegar:
@@ -110,7 +112,7 @@ parafuso sextavado m10 x 50 aço inox
 
 ### Saída Padronizada
 ```
-FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO
+FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM
 ```
 
 ## 🔗 Links Úteis
@@ -259,4 +261,4 @@ MIT License - Veja LICENSE para detalhes
 **Versão**: 1.0.0  
 **Última Atualização**: Novembro 2025  
 **Autor**: Sistema PDM Material Standardizer  
-**Status**: Produção
+**Status**: Protótipo experimental

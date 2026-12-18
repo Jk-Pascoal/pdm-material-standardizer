@@ -37,19 +37,21 @@ class StandardizeResponse(BaseModel):
     class Config:
         json_schema_extra = {
             "example": {
-                "original": "parafuso sextavado m10 x 50 aço inox",
-                "standardized": "FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO",
+                "original": "parafuso sextavado m10 x 50mm aço inox",
+                "standardized": "FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM",
                 "confidence": 0.95,
                 "category": "FIXADOR",
                 "material_type": "PARAFUSO",
                 "specification": "SEXTAVADO",
                 "material_composition": "AÇO INOXIDÁVEL",
                 "dimensions": "M10 X 50MM",
-                "finish": "POLIDO",
-                "suggestions": [],
+                "finish": "",
+                "suggestions": ["Acabamento não informado; confirmar se aplicável"],
                 "metadata": {
                     "norm": "PDM-2024",
-                    "validated": True
+                    "validated": True,
+                    "dama_compliant": True,
+                    "pdm_compliant": True
                 }
             }
         }

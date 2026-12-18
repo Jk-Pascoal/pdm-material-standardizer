@@ -1,321 +1,85 @@
-# Sistema de Padronização de Descrições de Materiais
+# PDM Material Standardizer
 
-## 📋 Descrição
+Protótipo experimental de API e interface web para estruturar descrições de materiais industriais. O projeto explora extração de atributos com regras e expressões regulares, como exercício de PDM e qualidade de dados.
 
-Aplicação web para padronização de descrições de materiais conforme normas e diretrizes de:
-- **PDM** (Product Data Management)
-- **DAMA** (Data Management Association)
-- **Normas Técnicas** (ISO, ABNT, etc.)
+> [!IMPORTANT]
+> **Status: protótipo de desenvolvimento, não homologado para produção.** Este projeto não é o núcleo do Pascoal Data. A validação é heurística; não comprova conformidade com normas técnicas, DAMA ou requisitos específicos de clientes.
 
-## 🎯 Funcionalidades
+## O que o código demonstra
 
-- ✅ Entrada de descrição de material bruta
-- ✅ Padronização automática seguindo normas PDM e DAMA
-- ✅ Validação de nomenclatura técnica
-- ✅ Categorização de materiais
-- ✅ Sugestões de melhorias
-- ✅ Histórico de padronizações
-- ✅ Exportação de resultados (CSV, JSON, Excel)
-- ✅ Interface intuitiva e responsiva
+- Identificação de categorias, tipos, composição, especificações, dimensões e acabamento por regras.
+- Padronização individual e processamento em lote via FastAPI.
+- Interface React em JavaScript e endpoints de materiais com SQLAlchemy.
+- Score ponderado de preenchimento de atributos e sugestões de revisão.
 
-## 🏗️ Arquitetura
+O campo `confidence` é uma medida heurística de completude (não uma probabilidade calibrada de acerto). Não utilize `validated` ou as flags de metadados como certificação técnica.
 
-```
-pdm-project/
-├── backend/                 # API Flask/FastAPI
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py         # Entrada da aplicação
-│   │   ├── models/         # Modelos de dados
-│   │   ├── services/       # Lógica de negócio
-│   │   ├── routes/         # Endpoints da API
-│   │   └── utils/          # Utilitários
-│   ├── requirements.txt
-│   └── config.py
-├── frontend/               # Interface React/Vue
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── utils/
-│   └── package.json
-├── database/               # Esquemas e migrações
-├── docs/                   # Documentação
-└── tests/                  # Testes automatizados
+## Estrutura
+
+```text
+backend/
+  app/main.py
+  app/database.py
+  app/models/
+  app/routes/
+  app/services/
+  init_db.py
+  requirements.txt
+  tests/
+frontend/
+  package.json
+  public/
+  src/
+docs/
 ```
 
-## 🚀 Tecnologias
+## Execução local
 
-### Backend
-- **Python 3.10+**
-- **FastAPI** - Framework web moderno
-- **SQLAlchemy** - ORM
-- **Pydantic** - Validação de dados
-- **Pandas** - Manipulação de dados
-- **NLTK/spaCy** - Processamento de linguagem natural
+Python 3.11 recomendado para as dependências fixadas do protótipo; Node.js/npm para a interface. Não exponha o servidor de desenvolvimento à rede pública.
 
-### Frontend
-- **React** com TypeScript
-- **Material-UI** - Componentes UI
-- **Axios** - Cliente HTTP
-- **React Query** - Gerenciamento de estado
-
-### Database
-- **PostgreSQL** ou **SQLite** (desenvolvimento)
-
-## 📦 Instalação
-
-### Pré-requisitos
-- Python 3.10 ou superior
-- Node.js 16+ e npm/yarn
-- Git
-
-### Backend
+No diretório `backend`:
 
 ```bash
-# Criar ambiente virtual
-python -m venv venv
-
-# Ativar ambiente virtual
-# Windows
-.\venv\Scripts\activate
-
-# Instalar dependências
-cd backend
-pip install -r requirements.txt
-
-# Executar migrações
-python manage.py migrate
-
-# Iniciar servidor
-python -m uvicorn app.main:app --reload
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python init_db.py
+python -m uvicorn app.main:app --reload --host 127.0.0.1
 ```
 
-### Frontend
+A documentação interativa fica em http://localhost:8000/docs. Em outro terminal, no diretório `frontend`:
 
 ```bash
-cd frontend
 npm install
 npm start
 ```
 
-## 🎯 Regras de Padronização
-
-### Diretrizes PDM
-1. **Nomenclatura Única**: Cada material deve ter identificação única
-2. **Atributos Obrigatórios**: Categoria, tipo, especificação
-3. **Hierarquia**: Seguir estrutura categórica definida
-4. **Rastreabilidade**: Manter histórico de alterações
-
-### Diretrizes DAMA
-1. **Qualidade de Dados**: Precisão, completude, consistência
-2. **Governança**: Padronização e controle
-3. **Metadados**: Documentação completa
-4. **Integridade**: Validação e regras de negócio
-
-### Padrão de Descrição
-
-**Formato**: `[CATEGORIA] - [TIPO] - [ESPECIFICAÇÃO] - [MATERIAL] - [DIMENSÕES] - [ACABAMENTO]`
-
-**Exemplo**:
-- Entrada: "parafuso sextavado m10 x 50 aço inox"
-- Saída: "FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO"
-
-## 📚 Uso
-
-### API Endpoints
-
-```http
-POST /api/v1/standardize
-Content-Type: application/json
-
-{
-  "description": "parafuso sextavado m10 x 50 aço inox",
-  "category_hint": "fixador",
-  "apply_suggestions": true
-}
-```
-
-**Resposta**:
-```json
-{
-  "original": "parafuso sextavado m10 x 50 aço inox",
-  "standardized": "FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO",
-  "confidence": 0.95,
-  "category": "FIXADOR",
-  "suggestions": [],
-  "metadata": {
-    "norm": "PDM-2024",
-    "validated": true
-  }
-}
-```
-
-## 🧪 Testes
+## Experimento reproduzível
 
 ```bash
-# Backend
-cd backend
-pytest tests/ -v --cov
-
-# Frontend
-cd frontend
-npm test
+curl -X POST http://localhost:8000/api/v1/standardize/ -H "Content-Type: application/json" -d '{"description":"parafuso sextavado m10 x 50mm aço inox"}'
 ```
 
-## 📄 Licença
+O leitor pode examinar a descrição e os atributos retornados pela API. Caso nenhum acabamento esteja presente na entrada, ele deve permanecer ausente, em vez de ser inventado. O repositório não promete que todos os demais atributos serão tecnicamente corretos.
 
-MIT License - Veja LICENSE para mais detalhes
+## Testes
 
-## 👥 Contribuindo
+No diretório `backend`:
 
-Contribuições são bem-vindas! Por favor, leia CONTRIBUTING.md para detalhes.
-
-## 📞 Contato
-
-Para dúvidas e sugestões, abra uma issue no repositório.
-
-## 🎬 Como Começar
-
-### Opção 1: Início Rápido (Recomendado) ⚡
-
-1. **Verifique o sistema:**
-   ```powershell
-   .\check-system.ps1
-   ```
-
-2. **Inicie o backend:**
-   ```powershell
-   .\start-backend.ps1
-   ```
-
-3. **Inicie o frontend** (em outro terminal):
-   ```powershell
-   .\start-frontend.ps1
-   ```
-
-4. **Acesse:** http://localhost:3000
-
-### Opção 2: Instalação Manual 🔧
-
-Consulte [INSTALL.md](INSTALL.md) para instruções detalhadas.
-
-## 📚 Documentação Completa
-
-- 📖 [QUICKSTART.md](QUICKSTART.md) - Início rápido
-- 🔧 [INSTALL.md](INSTALL.md) - Instalação detalhada  
-- 📝 [USAGE.md](USAGE.md) - Manual de uso
-- 🏗️ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Arquitetura
-- 📚 [docs/TECHNICAL_TERMS.md](docs/TECHNICAL_TERMS.md) - Termos técnicos
-- 📑 [docs/INDEX.md](docs/INDEX.md) - Índice completo
-
-## 🎯 Exemplos Práticos
-
-### Teste Rápido
-
-Depois de iniciar o sistema, teste com estas descrições:
-
-```
-✓ parafuso sextavado m10 x 50 aço inox
-✓ tubo pvc 50mm
-✓ chapa de aço 1020 3mm
-✓ cabo eletrico 2.5mm cobre
-✓ porca sextavada m8 galvanizada
+```bash
+python -m pytest tests/ -v
 ```
 
-### Resultado Esperado
+## Limitações explícitas
 
-**Entrada:** `parafuso sextavado m10 x 50 aço inox`
+- Dicionários e padrões limitados; não há avaliação publicada sobre um catálogo industrial representativo.
+- O tratamento de medidas e unidades necessita validação técnica adicional.
+- O score de completude não é acurácia, e as regras de validação não substituem revisão de especialista.
+- Não há evidência de segurança, escalabilidade, integração ERP, certificação ou implantação produtiva.
 
-**Saída:** `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO`
+Para a iniciativa atual de governança industrial, consulte a [vitrine pública do Pascoal Data](https://github.com/Jk-Pascoal/pascoal-data-showcase). Os projetos são independentes.
 
-## 🛠️ Scripts Úteis
+## Licença
 
-| Script | Descrição |
-|--------|-----------|
-| `check-system.ps1` | Verifica requisitos do sistema |
-| `start-backend.ps1` | Inicia o backend automaticamente |
-| `start-frontend.ps1` | Inicia o frontend automaticamente |
-| `git-setup.ps1` | Configura e envia para GitHub |
-| `git-commit.ps1` | Commit e push rápidos |
-| `backend/demo.py` | Demonstração com exemplos |
-| `backend/test_api.py` | Testa todos os endpoints da API |
-
-## 🧪 Testando a API
-
-```powershell
-cd backend
-python test_api.py
-```
-
-Ou acesse a documentação interativa: http://localhost:8000/docs
-
-## 🔍 Estrutura Visual
-
-```
-📦 pdm-project
-├── 📄 README.md                 ← Você está aqui!
-├── 🚀 QUICKSTART.md            ← Comece aqui
-├── 🔧 INSTALL.md               ← Instalação
-├── 📖 USAGE.md                 ← Como usar
-├── 🔨 check-system.ps1         ← Verificar sistema
-├── ▶️ start-backend.ps1        ← Iniciar backend
-├── ▶️ start-frontend.ps1       ← Iniciar frontend
-│
-├── 🐍 backend/                 ← Python/FastAPI
-│   ├── app/
-│   │   ├── main.py            ← Entrada da API
-│   │   ├── models/            ← Modelos de dados
-│   │   ├── routes/            ← Endpoints
-│   │   └── services/          ← Lógica de negócio
-│   ├── tests/                 ← Testes
-│   ├── demo.py                ← Demonstração
-│   └── requirements.txt       ← Dependências
-│
-├── ⚛️ frontend/                ← React
-│   ├── src/
-│   │   ├── App.js             ← App principal
-│   │   ├── pages/             ← Páginas
-│   │   └── services/          ← API client
-│   └── package.json           ← Dependências
-│
-└── 📚 docs/                    ← Documentação
-    ├── ARCHITECTURE.md        ← Arquitetura
-    ├── TECHNICAL_TERMS.md     ← Termos técnicos
-    └── INDEX.md               ← Índice
-```
-
-## 🆘 Precisa de Ajuda?
-
-### Problema Comum #1: "python não é reconhecido"
-```powershell
-# Solução: Use 'py' em vez de 'python'
-py --version
-```
-
-### Problema Comum #2: "Scripts is disabled"
-```powershell
-# Solução: Ajuste a política de execução
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-```
-
-### Problema Comum #3: Porta já em uso
-```powershell
-# Backend: Mude a porta
-python -m uvicorn app.main:app --reload --port 8001
-
-# Frontend: O React perguntará automaticamente
-```
-
-### Mais Ajuda
-- 📖 Consulte [INSTALL.md](INSTALL.md) para troubleshooting detalhado
-- 🔍 Veja [docs/INDEX.md](docs/INDEX.md) para toda a documentação
-- 💻 Acesse http://localhost:8000/docs para API docs
-
----
-
-**Versão**: 1.0.0  
-**Última atualização**: Novembro 2025  
-**Status**: ✅ Produção  
-**Licença**: MIT
+[MIT](LICENSE).

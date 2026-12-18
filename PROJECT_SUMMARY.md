@@ -1,5 +1,7 @@
 # 🎉 Projeto Criado com Sucesso!
 
+> Nota: documento histórico do protótipo. Consulte o README para o escopo vigente. Exemplos são ilustrativos; scores e flags não atestam conformidade técnica.
+
 ## ✅ Resumo do que foi criado
 
 ### 📊 Estatísticas
@@ -188,9 +190,9 @@ Aguarde abrir automaticamente no navegador
 
 | Entrada | Saída Padronizada |
 |---------|-------------------|
-| `parafuso sextavado m10 x 50 aço inox` | `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO` |
-| `tubo pvc 50mm` | `TUBULAÇÃO - TUBO - PVC - Ø50MM - NATURAL` |
-| `chapa de aço 1020 3mm` | `METALÚRGICO - CHAPA - AÇO CARBONO - 3MM - NATURAL` |
+| `parafuso sextavado m10 x 50 aço inox` | `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM` |
+| `tubo pvc 50mm` | `TUBULAÇÃO - TUBO - PVC - Ø50MM` |
+| `chapa de aço 1020 3mm` | `METALÚRGICO - CHAPA - AÇO CARBONO - 3MM` |
 | `cabo eletrico 2.5mm cobre` | `ELÉTRICO - CABO - COBRE - 2.5MM - ISOLAÇÃO PVC` |
 
 ---
