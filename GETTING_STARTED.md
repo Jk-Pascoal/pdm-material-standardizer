@@ -1,5 +1,7 @@
 # 🚀 Próximos Passos - Comece Agora!
 
+> Nota: documento histórico do protótipo. Consulte o README para o escopo vigente. Exemplos são ilustrativos; scores e flags não atestam conformidade técnica.
+
 ## ✅ Você Criou Com Sucesso!
 
 **Sistema PDM Material Standardizer v1.0.0**
@@ -87,7 +89,7 @@ parafuso sextavado m10 x 50 aço inox
 
 **Resultado esperado:**
 ```
-FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO
+FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM
 ```
 
 ---

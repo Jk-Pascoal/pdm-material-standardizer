@@ -1,5 +1,7 @@
 # Arquitetura do Sistema - PDM Material Standardizer
 
+> Nota: documento histórico do protótipo. Consulte o README para o escopo vigente. Exemplos são ilustrativos; scores e flags não atestam conformidade técnica.
+
 ## Visão Geral
 
 Sistema web para padronização automática de descrições de materiais conforme normas PDM (Product Data Management) e DAMA (Data Management Association).
@@ -164,7 +166,7 @@ backend/
 │    - Tipo: "PARAFUSO"                                       │
 │    - Especificação: "SEXTAVADO"                            │
 │    - Material: "AÇO INOXIDÁVEL"                            │
-│    - Acabamento: "POLIDO" (inferido)                       │
+│    - Acabamento: não informado (omitido)                       │
 └────────────────────┬────────────────────────────────────────┘
                      │
                      ▼
@@ -179,13 +181,13 @@ backend/
 ┌─────────────────────────────────────────────────────────────┐
 │ 5. CONSTRUÇÃO DA DESCRIÇÃO PADRONIZADA                    │
 │    "FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL -     │
-│     M10 X 50MM - POLIDO"                                    │
+│     M10 X 50MM"                                    │
 └────────────────────┬────────────────────────────────────────┘
                      │
                      ▼
 ┌─────────────────────────────────────────────────────────────┐
 │ 6. CÁLCULO DE CONFIANÇA                                    │
-│    Confiança: 95% (todos os campos identificados)          │
+│    Confiança: 95% (score de completude; acabamento ausente)          │
 └────────────────────┬────────────────────────────────────────┘
                      │
                      ▼
@@ -293,7 +295,7 @@ Request:
 Response: 200 OK
 {
   "original": "parafuso m10",
-  "standardized": "FIXADOR - PARAFUSO - M10 - NATURAL",
+  "standardized": "FIXADOR - PARAFUSO - M10",
   "confidence": 0.75,
   "category": "FIXADOR",
   ...

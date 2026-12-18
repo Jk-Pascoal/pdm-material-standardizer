@@ -1,5 +1,7 @@
 # Guia de Uso - Sistema PDM Material Standardizer
 
+> Nota: documento histórico do protótipo. Consulte o README para o escopo vigente. Exemplos são ilustrativos; scores e flags não atestam conformidade técnica.
+
 ## Visão Geral
 
 Este sistema padroniza descrições de materiais conforme normas PDM (Product Data Management) e DAMA (Data Management Association).
@@ -16,22 +18,22 @@ Este sistema padroniza descrições de materiais conforme normas PDM (Product Da
 ### Exemplo 1: Parafuso
 **Entrada:** `parafuso sextavado m10 x 50 aço inox`
 
-**Saída:** `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM - POLIDO`
+**Saída:** `FIXADOR - PARAFUSO - SEXTAVADO - AÇO INOXIDÁVEL - M10 X 50MM`
 
 ### Exemplo 2: Tubo
 **Entrada:** `tubo pvc 50mm`
 
-**Saída:** `TUBULAÇÃO - TUBO - PVC - Ø50MM - NATURAL`
+**Saída:** `TUBULAÇÃO - TUBO - PVC - Ø50MM`
 
 ### Exemplo 3: Cabo Elétrico
 **Entrada:** `cabo eletrico 2.5mm cobre`
 
-**Saída:** `ELÉTRICO - CABO - COBRE - 2.5MM - NATURAL`
+**Saída:** `ELÉTRICO - CABO - COBRE - 2.5MM`
 
 ### Exemplo 4: Chapa
 **Entrada:** `chapa de aço 1020 3mm`
 
-**Saída:** `METALÚRGICO - CHAPA - AÇO CARBONO - 3MM - NATURAL`
+**Saída:** `METALÚRGICO - CHAPA - AÇO CARBONO - 3MM`
 
 ## Categorias Suportadas
 
